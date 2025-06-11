@@ -35,6 +35,7 @@
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(1017, 637);
+            IsMdiContainer = true;
             Name = "Form1";
             Text = "Form1";
             ResumeLayout(false);
