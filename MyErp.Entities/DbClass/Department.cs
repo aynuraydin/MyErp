@@ -18,6 +18,10 @@ namespace MyErp.Entities.DbClass
         [DisplayName("Departman Adı")] // DevExpress form/grid üzerinde bu isimle gösterilecek
         public string Name { get; set; }
 
+
+
+        public List<User> Users { get; set; } 
+
     }
 }
 

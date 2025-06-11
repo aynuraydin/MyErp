@@ -74,6 +74,58 @@ namespace MyErp.Entities.Migrations
 
                     b.ToTable("Titles");
                 });
+
+            modelBuilder.Entity("MyErp.Entities.DbClass.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TitleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("TitleId");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("MyErp.Entities.DbClass.User", b =>
+                {
+                    b.HasOne("MyErp.Entities.DbClass.Department", "Department")
+                        .WithMany("Users")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MyErp.Entities.DbClass.Title", "Title")
+                        .WithMany("Users")
+                        .HasForeignKey("TitleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+
+                    b.Navigation("Title");
+                });
+
+            modelBuilder.Entity("MyErp.Entities.DbClass.Department", b =>
+                {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("MyErp.Entities.DbClass.Title", b =>
+                {
+                    b.Navigation("Users");
+                });
 #pragma warning restore 612, 618
         }
     }
