@@ -7,6 +7,8 @@ namespace MyErp.Entities.DbClass
     {
         // Department verilerini tutacak liste
         public DbSet<Department> Departments { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<Title> Titles { get; set; }
 
         // Veritabanına nasıl bağlanacağımızı söylüyoruz
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

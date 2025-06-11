@@ -16,7 +16,7 @@ namespace MyErp.Entities.DbClass
         [Required(ErrorMessage = "Departman adı boş geçilemez.")]
         [MaxLength(50, ErrorMessage = "Departman adı en fazla 50 karakter olabilir.")]
         [DisplayName("Departman Adı")] // DevExpress form/grid üzerinde bu isimle gösterilecek
-        public string Name { get; set; } = null!;
+        public string Name { get; set; }
 
     }
 }
