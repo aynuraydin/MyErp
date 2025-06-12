@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using MyErp.WinForms.Forms;
 
 namespace MyErp.WinForms
 {
@@ -17,5 +18,26 @@ namespace MyErp.WinForms
 
         }
 
+        void OpenSingleForm(ref Form form)
+        {
+            Form form1 = form;
+
+            Form ffff = MdiChildren.FirstOrDefault(f => f.Name == form1.Name);
+
+            if (ffff != null)
+            {
+                ffff.BringToFront();
+                return;
+            }
+
+            form1.MdiParent = this;
+            form1.Show();
+        }
+
+        private void accordionControlElement2_Click(object sender, EventArgs e)
+        {
+            Form xtraFormDepartments = new XtraFormDepartments();
+            OpenSingleForm(ref xtraFormDepartments);
+        }
     }
 }
