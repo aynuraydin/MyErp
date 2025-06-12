@@ -31,14 +31,15 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraFormDepartments));
             ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            barButtonItemNew = new DevExpress.XtraBars.BarButtonItem();
+            barButtonItemUpdate = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             gridControl1 = new DevExpress.XtraGrid.GridControl();
             departmentBindingSource = new System.Windows.Forms.BindingSource(components);
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             colName = new DevExpress.XtraGrid.Columns.GridColumn();
-            ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            barButtonItemNew = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)departmentBindingSource).BeginInit();
@@ -49,14 +50,32 @@
             // 
             ribbonControl1.EmptyAreaImageOptions.ImagePadding = new System.Windows.Forms.Padding(26, 24, 26, 24);
             ribbonControl1.ExpandCollapseItem.Id = 0;
-            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, barButtonItemNew });
+            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, barButtonItemNew, barButtonItemUpdate });
             ribbonControl1.Location = new System.Drawing.Point(0, 0);
             ribbonControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            ribbonControl1.MaxItemId = 2;
+            ribbonControl1.MaxItemId = 3;
             ribbonControl1.Name = "ribbonControl1";
             ribbonControl1.OptionsMenuMinWidth = 283;
             ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
             ribbonControl1.Size = new System.Drawing.Size(960, 150);
+            // 
+            // barButtonItemNew
+            // 
+            barButtonItemNew.Caption = "Yeni";
+            barButtonItemNew.Id = 1;
+            barButtonItemNew.ImageOptions.Image = (System.Drawing.Image)resources.GetObject("barButtonItemNew.ImageOptions.Image");
+            barButtonItemNew.ImageOptions.LargeImage = (System.Drawing.Image)resources.GetObject("barButtonItemNew.ImageOptions.LargeImage");
+            barButtonItemNew.Name = "barButtonItemNew";
+            barButtonItemNew.ItemClick += barButtonItemNew_ItemClick;
+            // 
+            // barButtonItemUpdate
+            // 
+            barButtonItemUpdate.Caption = "Güncelle";
+            barButtonItemUpdate.Id = 2;
+            barButtonItemUpdate.ImageOptions.Image = (System.Drawing.Image)resources.GetObject("barButtonItemUpdate.ImageOptions.Image");
+            barButtonItemUpdate.ImageOptions.LargeImage = (System.Drawing.Image)resources.GetObject("barButtonItemUpdate.ImageOptions.LargeImage");
+            barButtonItemUpdate.Name = "barButtonItemUpdate";
+            barButtonItemUpdate.ItemClick += barButtonItemUpdate_ItemClick;
             // 
             // ribbonPage1
             // 
@@ -66,8 +85,15 @@
             // 
             // ribbonPageGroup1
             // 
+            ribbonPageGroup1.ItemLinks.Add(barButtonItemUpdate);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "ribbonPageGroup1";
+            // 
+            // ribbonPageGroup2
+            // 
+            ribbonPageGroup2.ItemLinks.Add(barButtonItemNew);
+            ribbonPageGroup2.Name = "ribbonPageGroup2";
+            ribbonPageGroup2.Text = "ribbonPageGroup2";
             // 
             // gridControl1
             // 
@@ -93,6 +119,7 @@
             gridView1.DetailHeight = 284;
             gridView1.GridControl = gridControl1;
             gridView1.Name = "gridView1";
+            gridView1.OptionsBehavior.Editable = false;
             gridView1.OptionsEditForm.PopupEditFormWidth = 686;
             // 
             // colName
@@ -103,21 +130,6 @@
             colName.Visible = true;
             colName.VisibleIndex = 0;
             colName.Width = 81;
-            // 
-            // ribbonPageGroup2
-            // 
-            ribbonPageGroup2.ItemLinks.Add(barButtonItemNew);
-            ribbonPageGroup2.Name = "ribbonPageGroup2";
-            ribbonPageGroup2.Text = "ribbonPageGroup2";
-            // 
-            // barButtonItemNew
-            // 
-            barButtonItemNew.Caption = "Yeni";
-            barButtonItemNew.Id = 1;
-            barButtonItemNew.ImageOptions.Image = (System.Drawing.Image)resources.GetObject("barButtonItemNew.ImageOptions.Image");
-            barButtonItemNew.ImageOptions.LargeImage = (System.Drawing.Image)resources.GetObject("barButtonItemNew.ImageOptions.LargeImage");
-            barButtonItemNew.Name = "barButtonItemNew";
-            barButtonItemNew.ItemClick += barButtonItemNew_ItemClick;
             // 
             // XtraFormDepartments
             // 
@@ -148,5 +160,6 @@
         private DevExpress.XtraGrid.Columns.GridColumn colName;
         private DevExpress.XtraBars.BarButtonItem barButtonItemNew;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup2;
+        private DevExpress.XtraBars.BarButtonItem barButtonItemUpdate;
     }
 }

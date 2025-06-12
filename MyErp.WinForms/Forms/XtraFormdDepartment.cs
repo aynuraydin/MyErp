@@ -18,23 +18,41 @@ namespace MyErp.WinForms.Forms
     public partial class XtraFormdDepartment : DevExpress.XtraEditors.XtraForm
     {
         public ResultClass ResultClass { get; set; }
+        Department Department;
         public XtraFormdDepartment()
         {
             InitializeComponent();
+            Department = new Department();
+        }
+        public XtraFormdDepartment(int depId)
+        {
+            InitializeComponent();
+
+            DepartmentManager departmentManager = new DepartmentManager();
+            Department = departmentManager.GetDepartmentById(depId);
+
+            textEditName.Text = Department.Name;
         }
 
         private void barButtonItemSave_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
-            Department department = new Department();
-            department.Name = "Deneme Dep2";
+            
+            Department.Name = textEditName.Text.Trim();
 
             DepartmentManager departmentManager = new DepartmentManager();
-            ResultClass = departmentManager.AddDepartment(department);
+            ResultClass = Department.Id > 0 ? 
+                departmentManager.UpdateDepartment(Department) : 
+                departmentManager.AddDepartment(Department);
             ResultClass.ShowDialog();
             if (ResultClass.Result)
             {
                 this.Close();
             }
+        }
+
+        private void XtraFormdDepartment_Load(object sender, EventArgs e)
+        {
+            ResultClass = new ResultClass();
         }
     }
 }

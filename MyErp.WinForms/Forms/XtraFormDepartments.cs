@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyErp.Bll.Managers;
 using MyErp.Entities.DbClass;
+using MyErp.WinForms.ExtensionsMethods;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -48,6 +49,25 @@ namespace MyErp.WinForms.Forms
             DepartmentManager departmentManager = new DepartmentManager();
             List<Department> departments = departmentManager.GetAllDepartments();
             departmentBindingSource.DataSource = departments;
+        }
+
+        private void barButtonItemUpdate_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            Department department = gridView1.GetFocusedRow() as Department;
+            if (department == null)
+            {
+                XtraMessageBox.Show("Lütfen güncellemek istediğiniz departmanı seçiniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            XtraFormdDepartment xtraFormdDepartment = new XtraFormdDepartment(department.Id);
+            xtraFormdDepartment.Text = "Departman Güncelle";
+            xtraFormdDepartment.ShowDialog();
+
+            if (xtraFormdDepartment.ResultClass.Result)
+            {
+                RefreshGrid();
+            }
         }
     }
 }

@@ -33,7 +33,9 @@
             barButtonItemSave = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            textEditName = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)textEditName.Properties).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -44,7 +46,7 @@
             ribbonControl1.MaxItemId = 2;
             ribbonControl1.Name = "ribbonControl1";
             ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
-            ribbonControl1.Size = new System.Drawing.Size(298, 150);
+            ribbonControl1.Size = new System.Drawing.Size(486, 150);
             // 
             // barButtonItemSave
             // 
@@ -67,11 +69,20 @@
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "ribbonPageGroup1";
             // 
+            // textEditName
+            // 
+            textEditName.Location = new System.Drawing.Point(177, 196);
+            textEditName.MenuManager = ribbonControl1;
+            textEditName.Name = "textEditName";
+            textEditName.Size = new System.Drawing.Size(195, 20);
+            textEditName.TabIndex = 1;
+            // 
             // XtraFormdDepartment
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(298, 268);
+            ClientSize = new System.Drawing.Size(486, 437);
+            Controls.Add(textEditName);
             Controls.Add(ribbonControl1);
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -79,7 +90,9 @@
             Name = "XtraFormdDepartment";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "XtraFormdDepartment";
+            Load += XtraFormdDepartment_Load;
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)textEditName.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -90,5 +103,6 @@
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
         private DevExpress.XtraBars.BarButtonItem barButtonItemSave;
+        private DevExpress.XtraEditors.TextEdit textEditName;
     }
 }
