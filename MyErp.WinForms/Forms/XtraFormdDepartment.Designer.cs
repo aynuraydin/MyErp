@@ -53,6 +53,7 @@
             barButtonItemSave.ImageOptions.Image = (System.Drawing.Image)resources.GetObject("barButtonItemSave.ImageOptions.Image");
             barButtonItemSave.ImageOptions.LargeImage = (System.Drawing.Image)resources.GetObject("barButtonItemSave.ImageOptions.LargeImage");
             barButtonItemSave.Name = "barButtonItemSave";
+            barButtonItemSave.ItemClick += barButtonItemSave_ItemClick;
             // 
             // ribbonPage1
             // 

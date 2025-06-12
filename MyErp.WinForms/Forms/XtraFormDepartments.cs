@@ -28,9 +28,7 @@ namespace MyErp.WinForms.Forms
 
         private void XtraFormDepartments_Load(object sender, EventArgs e)
         {
-            DepartmentManager departmentManager = new DepartmentManager();
-            List<Department> departments = departmentManager.GetAllDepartments();
-            departmentBindingSource.DataSource = departments;
+            RefreshGrid();
         }
 
         private void barButtonItemNew_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -38,6 +36,18 @@ namespace MyErp.WinForms.Forms
             XtraFormdDepartment xtraFormdDepartment = new XtraFormdDepartment();
             xtraFormdDepartment.Text = "Yeni Departman Ekle";
             xtraFormdDepartment.ShowDialog();
+
+            if (xtraFormdDepartment.ResultClass.Result)
+            {
+                RefreshGrid();
+            }
+        }
+
+        void RefreshGrid()
+        {
+            DepartmentManager departmentManager = new DepartmentManager();
+            List<Department> departments = departmentManager.GetAllDepartments();
+            departmentBindingSource.DataSource = departments;
         }
     }
 }

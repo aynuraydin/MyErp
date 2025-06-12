@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using MyErp.Entities.AppClass;
 using MyErp.Entities.Class;
 using System.Collections.Generic;
 
@@ -31,6 +32,25 @@ namespace MyErp.Entities.DbClass
                 .HasForeignKey(u => u.TitleId);
 
             base.OnModelCreating(modelBuilder);
+        }
+
+        public new ResultClass SaveChanges()
+        {
+            try
+            {
+                ResultClass result = new ResultClass();
+                base.SaveChanges();
+                result.Result = true;
+                result.AddMessage("Değişiklikler başarıyla kaydedildi.");
+                return result;
+            }
+            catch (Exception ex)
+            {
+                ResultClass result = new ResultClass();
+                result.Result = false;
+                result.AddMessage($"Hata oluştu: {ex.Message}");
+                return result;
+            }
         }
     }
 }

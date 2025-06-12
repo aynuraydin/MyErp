@@ -4,16 +4,57 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MyErp.Entities.DbClass;
+using MyErp.Entities.AppClass;
 
 namespace MyErp.Bll.Managers
 {
     public class DepartmentManager
     {
-        public List<Entities.DbClass.Department> GetAllDepartments()
+        public List<Department> GetAllDepartments()
         {
-            using (var context = new Entities.DbClass.AppDbContext())
+            using (var context = new AppDbContext())
             {
                 return context.Departments.AsNoTracking().ToList();
+            }
+        }
+
+        public Department GetDepartmentById(int id)
+        {
+            using (var context = new AppDbContext())
+            {
+                return context.Departments.AsNoTracking().FirstOrDefault(d => d.Id == id);
+            }
+        }
+
+        public ResultClass AddDepartment(Department department)
+        {
+            ResultClass result = new ResultClass();
+            if (department == null)
+            {
+                result.Result = false;
+                result.AddMessage("Departman bilgisi boş olamaz.");
+                return result;
+            }
+
+            if (string.IsNullOrEmpty(department.Name))
+            {   result.Result = false;
+                result.AddMessage("Departman adı boş olamaz.");
+                return result;
+            }
+           
+            if (department.Name.Length > 50)
+            {
+                result.Result = false;
+                result.AddMessage("Departman adı 50 karakterden uzun olamaz.");
+                return result;
+            }
+
+            using (var context = new AppDbContext())
+            {
+                context.Departments.Add(department);
+                result = context.SaveChanges();
+                return result;
             }
         }
     }
