@@ -15,4 +15,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MyErp.Entities\MyErp.Entities.csproj" />
+  </ItemGroup>
+
 </Project>

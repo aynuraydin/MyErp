@@ -42,8 +42,9 @@
             accordionControl1.Dock = System.Windows.Forms.DockStyle.Left;
             accordionControl1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { accordionControlElement1 });
             accordionControl1.Location = new System.Drawing.Point(0, 0);
+            accordionControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             accordionControl1.Name = "accordionControl1";
-            accordionControl1.Size = new System.Drawing.Size(273, 708);
+            accordionControl1.Size = new System.Drawing.Size(234, 575);
             accordionControl1.TabIndex = 1;
             // 
             // accordionControlElement1
@@ -66,14 +67,14 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 16F);
+            AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(936, 708);
+            ClientSize = new System.Drawing.Size(802, 575);
             Controls.Add(accordionControl1);
             IsMdiContainer = true;
-            Margin = new System.Windows.Forms.Padding(4);
             Name = "Form1";
             Text = "Form1";
+            WindowState = System.Windows.Forms.FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)accordionControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)xtraTabbedMdiManager1).EndInit();
             ResumeLayout(false);

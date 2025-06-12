@@ -1,5 +1,6 @@
 ﻿using DevExpress.XtraEditors;
 using Microsoft.EntityFrameworkCore;
+using MyErp.Bll.Managers;
 using MyErp.Entities.DbClass;
 using System;
 using System.Collections.Generic;
@@ -27,13 +28,9 @@ namespace MyErp.WinForms.Forms
 
         private void XtraFormDepartments_Load(object sender, EventArgs e)
         {
-
-
-            using (var context = new AppDbContext())
-            {
-                var list = context.Departments.ToList();
-                departmentBindingSource.DataSource = list;
-            }
+            DepartmentManager departmentManager = new DepartmentManager();
+            List<Department> departments = departmentManager.GetAllDepartments();
+            departmentBindingSource.DataSource = departments;
         }
 
         private void barButtonItemNew_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
