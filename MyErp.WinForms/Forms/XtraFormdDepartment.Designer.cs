@@ -28,14 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraFormdDepartment));
             ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             barButtonItemSave = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             textEditName = new DevExpress.XtraEditors.TextEdit();
+            defaultBarAndDockingController1 = new DevExpress.XtraBars.DefaultBarAndDockingController(components);
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)textEditName.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)defaultBarAndDockingController1.Controller).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -77,6 +80,9 @@
             textEditName.Size = new System.Drawing.Size(195, 20);
             textEditName.TabIndex = 1;
             // 
+            // defaultBarAndDockingController1
+            // 
+            // 
             // XtraFormdDepartment
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -93,6 +99,7 @@
             Load += XtraFormdDepartment_Load;
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)textEditName.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)defaultBarAndDockingController1.Controller).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -104,5 +111,6 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
         private DevExpress.XtraBars.BarButtonItem barButtonItemSave;
         private DevExpress.XtraEditors.TextEdit textEditName;
+        private DevExpress.XtraBars.DefaultBarAndDockingController defaultBarAndDockingController1;
     }
 }
