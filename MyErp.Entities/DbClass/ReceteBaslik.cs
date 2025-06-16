@@ -22,5 +22,5 @@ namespace MyErp.Entities.DbClass
 
         public ICollection<ReceteDetay> ReceteDetaylari { get; set; }//bir ret-çetenin birden fazla detayı olabilir.
     }
-}//Icollection birden fazla ilişki olduğunu göstermek için kullanılır.
+}    //Icollection birden fazla ilişki olduğunu göstermek için kullanılır.
 
