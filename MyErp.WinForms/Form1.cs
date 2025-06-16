@@ -39,5 +39,11 @@ namespace MyErp.WinForms
             Form xtraFormDepartments = new XtraFormDepartments();
             OpenSingleForm(ref xtraFormDepartments);
         }
+
+        private void accordionControlElement4_Click(object sender, EventArgs e)
+        {
+            Form xtraFormDepartments = new XtraFormMalzemeGrups();
+            OpenSingleForm(ref xtraFormDepartments);
+        }
     }
 }

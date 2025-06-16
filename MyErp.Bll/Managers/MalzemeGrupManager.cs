@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MyErp.Entities.AppClass;
 using MyErp.Entities.DbClass;
-using MyErp.Entities.DbClass.MyErp.Entities.DbClass;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +13,7 @@ namespace MyErp.Bll.Managers
         {
             using (var context = new AppDbContext())
             {
-                return context.malzemeGrups.AsNoTracking().ToList();
+                return context.malzemeGrups.AsNoTracking().OrderBy(g => g.GrupAdi).ToList();
             }
         }
 

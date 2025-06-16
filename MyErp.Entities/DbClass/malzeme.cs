@@ -1,5 +1,4 @@
-﻿using global::MyErp.Entities.DbClass.MyErp.Entities.DbClass;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Generic;
 using System.ComponentModel;

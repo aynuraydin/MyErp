@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MyErp.Entities.AppClass;
 using MyErp.Entities.Class;
-using MyErp.Entities.DbClass.MyErp.Entities.DbClass;
 using System.Collections.Generic;
 
 namespace MyErp.Entities.DbClass

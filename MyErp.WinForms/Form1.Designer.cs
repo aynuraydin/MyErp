@@ -32,9 +32,9 @@
             accordionControl1 = new DevExpress.XtraBars.Navigation.AccordionControl();
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement2 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            accordionControlElement4 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement3 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             xtraTabbedMdiManager1 = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(components);
-            accordionControlElement4 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             ((System.ComponentModel.ISupportInitialize)accordionControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)xtraTabbedMdiManager1).BeginInit();
             SuspendLayout();
@@ -63,6 +63,13 @@
             accordionControlElement2.Text = "Departmanlar";
             accordionControlElement2.Click += accordionControlElement2_Click;
             // 
+            // accordionControlElement4
+            // 
+            accordionControlElement4.Name = "accordionControlElement4";
+            accordionControlElement4.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            accordionControlElement4.Text = "Malzeme Grup";
+            accordionControlElement4.Click += accordionControlElement4_Click;
+            // 
             // accordionControlElement3
             // 
             accordionControlElement3.Name = "accordionControlElement3";
@@ -72,12 +79,6 @@
             // xtraTabbedMdiManager1
             // 
             xtraTabbedMdiManager1.MdiParent = this;
-            // 
-            // accordionControlElement4
-            // 
-            accordionControlElement4.Name = "accordionControlElement4";
-            accordionControlElement4.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
-            accordionControlElement4.Text = "Malzeme Grup";
             // 
             // Form1
             // 

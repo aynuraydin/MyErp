@@ -69,5 +69,10 @@ namespace MyErp.WinForms.Forms
                 RefreshGrid();
             }
         }
+
+        private void gridControl1_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

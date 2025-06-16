@@ -28,64 +28,88 @@
         /// </summary>
         private void InitializeComponent()
         {
-            gridControl1 = new DevExpress.XtraGrid.GridControl();
-            gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
-            textkod = new System.Windows.Forms.TextBox();
-            textad = new System.Windows.Forms.TextBox();
-            ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraFormMalzemeGrup));
+            ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            barButtonItem1 = new DevExpress.XtraBars.BarButtonItem();
+            ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            textEdit1 = new DevExpress.XtraEditors.TextEdit();
+            labelControlgrup = new DevExpress.XtraEditors.LabelControl();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
             SuspendLayout();
             // 
-            // gridControl1
+            // ribbonControl1
             // 
-            gridControl1.Location = new System.Drawing.Point(449, 436);
-            gridControl1.MainView = gridView1;
-            gridControl1.Name = "gridControl1";
-            gridControl1.Size = new System.Drawing.Size(324, 257);
-            gridControl1.TabIndex = 0;
-            gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
+            ribbonControl1.ExpandCollapseItem.Id = 0;
+            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, barButtonItem1 });
+            ribbonControl1.Location = new System.Drawing.Point(0, 0);
+            ribbonControl1.MaxItemId = 2;
+            ribbonControl1.Name = "ribbonControl1";
+            ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
+            ribbonControl1.Size = new System.Drawing.Size(521, 150);
             // 
-            // gridView1
+            // barButtonItem1
             // 
-            gridView1.GridControl = gridControl1;
-            gridView1.Name = "gridView1";
+            barButtonItem1.Caption = "Kaydet";
+            barButtonItem1.Id = 1;
+            barButtonItem1.ImageOptions.Image = (System.Drawing.Image)resources.GetObject("barButtonItem1.ImageOptions.Image");
+            barButtonItem1.ImageOptions.LargeImage = (System.Drawing.Image)resources.GetObject("barButtonItem1.ImageOptions.LargeImage");
+            barButtonItem1.Name = "barButtonItem1";
+            barButtonItem1.ItemClick += barButtonItem1_ItemClick;
             // 
-            // textkod
+            // ribbonPage1
             // 
-            textkod.Location = new System.Drawing.Point(80, 277);
-            textkod.Name = "textkod";
-            textkod.Size = new System.Drawing.Size(100, 21);
-            textkod.TabIndex = 1;
+            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroup1 });
+            ribbonPage1.Name = "ribbonPage1";
+            ribbonPage1.Text = "ribbonPage1";
             // 
-            // textad
+            // ribbonPageGroup1
             // 
-            textad.Location = new System.Drawing.Point(80, 331);
-            textad.Name = "textad";
-            textad.Size = new System.Drawing.Size(100, 21);
-            textad.TabIndex = 2;
+            ribbonPageGroup1.ItemLinks.Add(barButtonItem1);
+            ribbonPageGroup1.Name = "ribbonPageGroup1";
+            ribbonPageGroup1.Text = "ribbonPageGroup1";
+            // 
+            // textEdit1
+            // 
+            textEdit1.Location = new System.Drawing.Point(69, 195);
+            textEdit1.MenuManager = ribbonControl1;
+            textEdit1.Name = "textEdit1";
+            textEdit1.Size = new System.Drawing.Size(100, 20);
+            textEdit1.TabIndex = 1;
+            // 
+            // labelControlgrup
+            // 
+            labelControlgrup.Location = new System.Drawing.Point(12, 198);
+            labelControlgrup.Name = "labelControlgrup";
+            labelControlgrup.Size = new System.Drawing.Size(41, 13);
+            labelControlgrup.TabIndex = 3;
+            labelControlgrup.Text = "Grup Adı";
             // 
             // XtraFormMalzemeGrup
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(797, 705);
-            Controls.Add(textad);
-            Controls.Add(textkod);
-            Controls.Add(gridControl1);
+            ClientSize = new System.Drawing.Size(521, 424);
+            Controls.Add(labelControlgrup);
+            Controls.Add(textEdit1);
+            Controls.Add(ribbonControl1);
             Name = "XtraFormMalzemeGrup";
             Text = "XtraFormMalzemeGrup";
             Load += XtraFormMalzemeGrup_Load;
-            ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DevExpress.XtraGrid.GridControl gridControl1;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
-        private System.Windows.Forms.TextBox textkod;
-        private System.Windows.Forms.TextBox textad;
+        private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl1;
+        private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
+        private DevExpress.XtraEditors.TextEdit textEdit1;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem1;
+        private DevExpress.XtraEditors.LabelControl labelControlgrup;
     }
 }

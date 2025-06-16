@@ -108,6 +108,7 @@
             gridControl1.Size = new System.Drawing.Size(960, 493);
             gridControl1.TabIndex = 2;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
+            gridControl1.Click += gridControl1_Click_1;
             // 
             // departmentBindingSource
             // 
@@ -157,9 +158,9 @@
         private DevExpress.XtraGrid.GridControl gridControl1;
         private System.Windows.Forms.BindingSource departmentBindingSource;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
-        private DevExpress.XtraGrid.Columns.GridColumn colName;
         private DevExpress.XtraBars.BarButtonItem barButtonItemNew;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup2;
         private DevExpress.XtraBars.BarButtonItem barButtonItemUpdate;
+        public DevExpress.XtraGrid.Columns.GridColumn colName;
     }
 }

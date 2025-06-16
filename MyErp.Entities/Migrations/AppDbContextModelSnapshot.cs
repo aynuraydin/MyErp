@@ -71,7 +71,7 @@ namespace MyErp.Entities.Migrations
                     b.ToTable("MaLzemes");
                 });
 
-            modelBuilder.Entity("MyErp.Entities.DbClass.MyErp.Entities.DbClass.MalzemeGrup", b =>
+            modelBuilder.Entity("MyErp.Entities.DbClass.MalzemeGrup", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -81,7 +81,8 @@ namespace MyErp.Entities.Migrations
 
                     b.Property<string>("GrupAdi")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
@@ -250,7 +251,7 @@ namespace MyErp.Entities.Migrations
 
             modelBuilder.Entity("MyErp.Entities.DbClass.Malzeme", b =>
                 {
-                    b.HasOne("MyErp.Entities.DbClass.MyErp.Entities.DbClass.MalzemeGrup", "MalzemeGrup")
+                    b.HasOne("MyErp.Entities.DbClass.MalzemeGrup", "MalzemeGrup")
                         .WithMany("Malzemeler")
                         .HasForeignKey("MalzemeGrupId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -336,7 +337,7 @@ namespace MyErp.Entities.Migrations
                     b.Navigation("ReceteDetaylari");
                 });
 
-            modelBuilder.Entity("MyErp.Entities.DbClass.MyErp.Entities.DbClass.MalzemeGrup", b =>
+            modelBuilder.Entity("MyErp.Entities.DbClass.MalzemeGrup", b =>
                 {
                     b.Navigation("Malzemeler");
                 });
