@@ -29,7 +29,11 @@ namespace MyErp.WinForms.Forms
         public XtraFormMalzemeGrup(int malzemeGrupId)
         {
             InitializeComponent();
+            MalzemeGrupManager malzemeGrupManager = new MalzemeGrupManager();
+            MalzemeGrup = malzemeGrupManager.GetMalzemeGrupById(malzemeGrupId);
+            textEdit1.Text = MalzemeGrup.GrupAdi; // Corrected line to set the text of the textEdit1 control  
         }
+
 
         private void XtraFormMalzemeGrup_Load(object sender, EventArgs e)
         {
@@ -51,5 +55,7 @@ namespace MyErp.WinForms.Forms
                 this.Close();
             }
         }
+           
+    
     }
 }

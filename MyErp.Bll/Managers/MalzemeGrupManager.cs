@@ -13,7 +13,7 @@ namespace MyErp.Bll.Managers
         {
             using (var context = new AppDbContext())
             {
-                return context.malzemeGrups.AsNoTracking().OrderBy(g => g.GrupAdi).ToList();
+                return context.malzemeGrups.AsNoTracking().ToList();
             }
         }
 
@@ -87,8 +87,8 @@ namespace MyErp.Bll.Managers
                     return result;
                 }
 
+                
                 existing.GrupAdi = grup.GrupAdi;
-
                 result = context.SaveChanges();
                 return result;
             }

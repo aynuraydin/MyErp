@@ -43,7 +43,14 @@ namespace MyErp.WinForms.Forms
                 RefreshGrid();
             }
         }
-        
+
+        void RefreshGrid()
+        {
+            MalzemeGrupManager malzemeGrupManager = new MalzemeGrupManager();
+            List<MalzemeGrup> malzemeGruplar = malzemeGrupManager.GetAllMalzemeGruplari();
+            malzemeGrupBindingSource.DataSource = malzemeGruplar;
+        }
+
         private void barButtonItemUpdate_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
             MalzemeGrup malzemeGrup = gridView1.GetFocusedRow() as MalzemeGrup;
@@ -62,11 +69,6 @@ namespace MyErp.WinForms.Forms
                 RefreshGrid();
             }
         }
-        void RefreshGrid()
-        {
-            MalzemeGrupManager malzemeGrupManager = new MalzemeGrupManager();
-            List<MalzemeGrup> malzemeGruplar = malzemeGrupManager.GetAllMalzemeGruplari();
-            malzemeGrupBindingSource.DataSource = malzemeGruplar;
-        }
+        
     }
 }
