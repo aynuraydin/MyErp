@@ -33,7 +33,15 @@
             barButtonItemKaydet = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            textEdit1 = new DevExpress.XtraEditors.TextEdit();
+            labelControl1 = new DevExpress.XtraEditors.LabelControl();
+            labelControl2 = new DevExpress.XtraEditors.LabelControl();
+            comboBoxEdit1 = new DevExpress.XtraEditors.ComboBoxEdit();
+            comboBoxEdit2 = new DevExpress.XtraEditors.ComboBoxEdit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboBoxEdit1.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboBoxEdit2.Properties).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -44,7 +52,7 @@
             ribbonControl1.MaxItemId = 2;
             ribbonControl1.Name = "ribbonControl1";
             ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
-            ribbonControl1.Size = new System.Drawing.Size(298, 150);
+            ribbonControl1.Size = new System.Drawing.Size(357, 150);
             // 
             // barButtonItemKaydet
             // 
@@ -67,15 +75,66 @@
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "ribbonPageGroup1";
             // 
+            // textEdit1
+            // 
+            textEdit1.Location = new System.Drawing.Point(131, 167);
+            textEdit1.MenuManager = ribbonControl1;
+            textEdit1.Name = "textEdit1";
+            textEdit1.Size = new System.Drawing.Size(100, 20);
+            textEdit1.TabIndex = 1;
+            // 
+            // labelControl1
+            // 
+            labelControl1.Location = new System.Drawing.Point(12, 170);
+            labelControl1.Name = "labelControl1";
+            labelControl1.Size = new System.Drawing.Size(59, 13);
+            labelControl1.TabIndex = 2;
+            labelControl1.Text = "Malzeme Adı";
+            // 
+            // labelControl2
+            // 
+            labelControl2.Location = new System.Drawing.Point(12, 189);
+            labelControl2.Name = "labelControl2";
+            labelControl2.Size = new System.Drawing.Size(73, 13);
+            labelControl2.TabIndex = 4;
+            labelControl2.Text = "Malzeme Grubu";
+            labelControl2.Click += labelControl2_Click;
+            // 
+            // comboBoxEdit1
+            // 
+            comboBoxEdit1.Location = new System.Drawing.Point(131, 193);
+            comboBoxEdit1.MenuManager = ribbonControl1;
+            comboBoxEdit1.Name = "comboBoxEdit1";
+            comboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            comboBoxEdit1.Size = new System.Drawing.Size(100, 20);
+            comboBoxEdit1.TabIndex = 5;
+            // 
+            // comboBoxEdit2
+            // 
+            comboBoxEdit2.Location = new System.Drawing.Point(46, 286);
+            comboBoxEdit2.MenuManager = ribbonControl1;
+            comboBoxEdit2.Name = "comboBoxEdit2";
+            comboBoxEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            comboBoxEdit2.Size = new System.Drawing.Size(100, 20);
+            comboBoxEdit2.TabIndex = 6;
+            // 
             // XtraFormMalzeme
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(298, 268);
+            ClientSize = new System.Drawing.Size(357, 354);
+            Controls.Add(comboBoxEdit2);
+            Controls.Add(comboBoxEdit1);
+            Controls.Add(labelControl2);
+            Controls.Add(labelControl1);
+            Controls.Add(textEdit1);
             Controls.Add(ribbonControl1);
             Name = "XtraFormMalzeme";
             Text = "XtraFormMalzeme";
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboBoxEdit1.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboBoxEdit2.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -86,5 +145,10 @@
         private DevExpress.XtraBars.BarButtonItem barButtonItemKaydet;
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
+        private DevExpress.XtraEditors.TextEdit textEdit1;
+        private DevExpress.XtraEditors.LabelControl labelControl1;
+        private DevExpress.XtraEditors.LabelControl labelControl2;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit1;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit2;
     }
 }

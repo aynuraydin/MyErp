@@ -37,8 +37,8 @@
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             gridControl1 = new DevExpress.XtraGrid.GridControl();
-            gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             malzemeBindingSource = new System.Windows.Forms.BindingSource(components);
+            gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             colId = new DevExpress.XtraGrid.Columns.GridColumn();
             colAd = new DevExpress.XtraGrid.Columns.GridColumn();
             colMalzemeGrupId = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -50,8 +50,8 @@
             colReceteDetaylari = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)malzemeBindingSource).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -112,15 +112,15 @@
             gridControl1.TabIndex = 1;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
             // 
+            // malzemeBindingSource
+            // 
+            malzemeBindingSource.DataSource = typeof(Entities.DbClass.Malzeme);
+            // 
             // gridView1
             // 
             gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colId, colAd, colMalzemeGrupId, colMalzemeGrup, colOlcuBirimiId, colOlcuBırımı, colstokMiktari, colReceteBasliklari, colReceteDetaylari });
             gridView1.GridControl = gridControl1;
             gridView1.Name = "gridView1";
-            // 
-            // malzemeBindingSource
-            // 
-            malzemeBindingSource.DataSource = typeof(Entities.DbClass.Malzeme);
             // 
             // colId
             // 
@@ -132,56 +132,56 @@
             colAd.FieldName = "Ad";
             colAd.Name = "colAd";
             colAd.Visible = true;
-            colAd.VisibleIndex = 1;
+            colAd.VisibleIndex = 0;
             // 
             // colMalzemeGrupId
             // 
             colMalzemeGrupId.FieldName = "MalzemeGrupId";
             colMalzemeGrupId.Name = "colMalzemeGrupId";
             colMalzemeGrupId.Visible = true;
-            colMalzemeGrupId.VisibleIndex = 2;
+            colMalzemeGrupId.VisibleIndex = 1;
             // 
             // colMalzemeGrup
             // 
             colMalzemeGrup.FieldName = "MalzemeGrup";
             colMalzemeGrup.Name = "colMalzemeGrup";
             colMalzemeGrup.Visible = true;
-            colMalzemeGrup.VisibleIndex = 3;
+            colMalzemeGrup.VisibleIndex = 2;
             // 
             // colOlcuBirimiId
             // 
             colOlcuBirimiId.FieldName = "OlcuBirimiId";
             colOlcuBirimiId.Name = "colOlcuBirimiId";
             colOlcuBirimiId.Visible = true;
-            colOlcuBirimiId.VisibleIndex = 4;
+            colOlcuBirimiId.VisibleIndex = 3;
             // 
             // colOlcuBırımı
             // 
             colOlcuBırımı.FieldName = "OlcuBırımı";
             colOlcuBırımı.Name = "colOlcuBırımı";
             colOlcuBırımı.Visible = true;
-            colOlcuBırımı.VisibleIndex = 5;
+            colOlcuBırımı.VisibleIndex = 4;
             // 
             // colstokMiktari
             // 
             colstokMiktari.FieldName = "stokMiktari";
             colstokMiktari.Name = "colstokMiktari";
             colstokMiktari.Visible = true;
-            colstokMiktari.VisibleIndex = 6;
+            colstokMiktari.VisibleIndex = 5;
             // 
             // colReceteBasliklari
             // 
             colReceteBasliklari.FieldName = "ReceteBasliklari";
             colReceteBasliklari.Name = "colReceteBasliklari";
             colReceteBasliklari.Visible = true;
-            colReceteBasliklari.VisibleIndex = 7;
+            colReceteBasliklari.VisibleIndex = 6;
             // 
             // colReceteDetaylari
             // 
             colReceteDetaylari.FieldName = "ReceteDetaylari";
             colReceteDetaylari.Name = "colReceteDetaylari";
             colReceteDetaylari.Visible = true;
-            colReceteDetaylari.VisibleIndex = 8;
+            colReceteDetaylari.VisibleIndex = 7;
             // 
             // XtraFormMalzemes
             // 
@@ -192,10 +192,11 @@
             Controls.Add(ribbonControl1);
             Name = "XtraFormMalzemes";
             Text = "XtraFormMalzemes";
+            Load += XtraFormMalzemes_Load_1;
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)malzemeBindingSource).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

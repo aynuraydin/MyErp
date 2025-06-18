@@ -33,6 +33,7 @@
             accordionControlElement1 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement2 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement4 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            accordionControlMalzeme = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             accordionControlElement3 = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             xtraTabbedMdiManager1 = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(components);
             ((System.ComponentModel.ISupportInitialize)accordionControl1).BeginInit();
@@ -51,7 +52,7 @@
             // 
             // accordionControlElement1
             // 
-            accordionControlElement1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { accordionControlElement2, accordionControlElement4 });
+            accordionControlElement1.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { accordionControlElement2, accordionControlElement4, accordionControlMalzeme });
             accordionControlElement1.Expanded = true;
             accordionControlElement1.Name = "accordionControlElement1";
             accordionControlElement1.Text = "Organizasyon";
@@ -69,6 +70,13 @@
             accordionControlElement4.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             accordionControlElement4.Text = "Malzeme Grup";
             accordionControlElement4.Click += accordionControlElement4_Click;
+            // 
+            // accordionControlMalzeme
+            // 
+            accordionControlMalzeme.Name = "accordionControlMalzeme";
+            accordionControlMalzeme.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            accordionControlMalzeme.Text = "Malzeme";
+            accordionControlMalzeme.Click += accordionControlMalzeme_Click;
             // 
             // accordionControlElement3
             // 
@@ -104,6 +112,7 @@
         private DevExpress.XtraTabbedMdi.XtraTabbedMdiManager xtraTabbedMdiManager1;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement3;
         private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlElement4;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement accordionControlMalzeme;
     }
 }
 

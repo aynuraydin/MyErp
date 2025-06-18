@@ -55,14 +55,19 @@ namespace MyErp.WinForms.Forms
                 XtraMessageBox.Show("Lütfen güncellemek istediğiniz malzemeyi seçiniz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-             XtraFormMalzeme xtraFormMalzeme = new XtraFormMalzeme(malzeme.Id);
+            XtraFormMalzeme xtraFormMalzeme = new XtraFormMalzeme(malzeme.Id);
             xtraFormMalzeme.Text = "Malzeme Güncelle";
             xtraFormMalzeme.ShowDialog();
 
             if (xtraFormMalzeme.ResultClass.Result)
             {
                 RefreshGrid();
-            }   
+            }
+        }
+
+        private void XtraFormMalzemes_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
