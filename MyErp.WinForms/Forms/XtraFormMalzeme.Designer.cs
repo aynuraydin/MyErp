@@ -39,10 +39,13 @@
             comboBoxEdit1 = new DevExpress.XtraEditors.ComboBoxEdit();
             labelControl3 = new DevExpress.XtraEditors.LabelControl();
             textEdit2 = new DevExpress.XtraEditors.TextEdit();
+            labelControl4 = new DevExpress.XtraEditors.LabelControl();
+            comboBoxEdit2 = new DevExpress.XtraEditors.ComboBoxEdit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)comboBoxEdit1.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)textEdit2.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)comboBoxEdit2.Properties).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -127,11 +130,30 @@
             textEdit2.Size = new System.Drawing.Size(100, 20);
             textEdit2.TabIndex = 9;
             // 
+            // labelControl4
+            // 
+            labelControl4.Location = new System.Drawing.Point(12, 261);
+            labelControl4.Name = "labelControl4";
+            labelControl4.Size = new System.Drawing.Size(50, 13);
+            labelControl4.TabIndex = 12;
+            labelControl4.Text = "Ölçü bİrimi";
+            // 
+            // comboBoxEdit2
+            // 
+            comboBoxEdit2.Location = new System.Drawing.Point(131, 258);
+            comboBoxEdit2.MenuManager = ribbonControl1;
+            comboBoxEdit2.Name = "comboBoxEdit2";
+            comboBoxEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            comboBoxEdit2.Size = new System.Drawing.Size(100, 20);
+            comboBoxEdit2.TabIndex = 13;
+            // 
             // XtraFormMalzeme
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(357, 354);
+            Controls.Add(comboBoxEdit2);
+            Controls.Add(labelControl4);
             Controls.Add(textEdit2);
             Controls.Add(labelControl3);
             Controls.Add(comboBoxEdit1);
@@ -146,6 +168,7 @@
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)comboBoxEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)textEdit2.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)comboBoxEdit2.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -162,5 +185,7 @@
         private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit1;
         private DevExpress.XtraEditors.LabelControl labelControl3;
         private DevExpress.XtraEditors.TextEdit textEdit2;
+        private DevExpress.XtraEditors.LabelControl labelControl4;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit2;
     }
 }

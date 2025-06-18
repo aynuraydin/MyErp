@@ -45,6 +45,7 @@ namespace MyErp.WinForms.Forms
         private void barButtonItemKaydet_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
 
+
             string secilenGrupAdi = comboBoxEdit1.SelectedItem?.ToString();
 
             if (string.IsNullOrEmpty(secilenGrupAdi))
@@ -64,6 +65,7 @@ namespace MyErp.WinForms.Forms
 
             Malzeme.MalzemeGrupId = secilenGrup.Id; // ID'yi ata
             Malzeme.Ad = textEdit1.Text.Trim();
+
             MalzemeManager malzemeManager = new MalzemeManager();
             ResultClass = Malzeme.Id > 0 ?
                 malzemeManager.UpdateMalzeme(Malzeme) :
