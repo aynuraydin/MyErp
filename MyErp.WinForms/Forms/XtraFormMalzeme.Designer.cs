@@ -37,11 +37,12 @@
             labelControl1 = new DevExpress.XtraEditors.LabelControl();
             labelControl2 = new DevExpress.XtraEditors.LabelControl();
             comboBoxEdit1 = new DevExpress.XtraEditors.ComboBoxEdit();
-            comboBoxEdit2 = new DevExpress.XtraEditors.ComboBoxEdit();
+            labelControl3 = new DevExpress.XtraEditors.LabelControl();
+            textEdit2 = new DevExpress.XtraEditors.TextEdit();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)comboBoxEdit1.Properties).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)comboBoxEdit2.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)textEdit2.Properties).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -108,22 +109,31 @@
             comboBoxEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             comboBoxEdit1.Size = new System.Drawing.Size(100, 20);
             comboBoxEdit1.TabIndex = 5;
+            comboBoxEdit1.SelectedIndexChanged += comboBoxEdit1_SelectedIndexChanged;
             // 
-            // comboBoxEdit2
+            // labelControl3
             // 
-            comboBoxEdit2.Location = new System.Drawing.Point(46, 286);
-            comboBoxEdit2.MenuManager = ribbonControl1;
-            comboBoxEdit2.Name = "comboBoxEdit2";
-            comboBoxEdit2.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-            comboBoxEdit2.Size = new System.Drawing.Size(100, 20);
-            comboBoxEdit2.TabIndex = 6;
+            labelControl3.Location = new System.Drawing.Point(12, 223);
+            labelControl3.Name = "labelControl3";
+            labelControl3.Size = new System.Drawing.Size(55, 13);
+            labelControl3.TabIndex = 8;
+            labelControl3.Text = "Stok Miktarı";
+            // 
+            // textEdit2
+            // 
+            textEdit2.Location = new System.Drawing.Point(131, 220);
+            textEdit2.MenuManager = ribbonControl1;
+            textEdit2.Name = "textEdit2";
+            textEdit2.Size = new System.Drawing.Size(100, 20);
+            textEdit2.TabIndex = 9;
             // 
             // XtraFormMalzeme
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(357, 354);
-            Controls.Add(comboBoxEdit2);
+            Controls.Add(textEdit2);
+            Controls.Add(labelControl3);
             Controls.Add(comboBoxEdit1);
             Controls.Add(labelControl2);
             Controls.Add(labelControl1);
@@ -131,10 +141,11 @@
             Controls.Add(ribbonControl1);
             Name = "XtraFormMalzeme";
             Text = "XtraFormMalzeme";
+            Load += XtraFormMalzeme_Load;
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)textEdit1.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)comboBoxEdit1.Properties).EndInit();
-            ((System.ComponentModel.ISupportInitialize)comboBoxEdit2.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)textEdit2.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -149,6 +160,7 @@
         private DevExpress.XtraEditors.LabelControl labelControl1;
         private DevExpress.XtraEditors.LabelControl labelControl2;
         private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit1;
-        private DevExpress.XtraEditors.ComboBoxEdit comboBoxEdit2;
+        private DevExpress.XtraEditors.LabelControl labelControl3;
+        private DevExpress.XtraEditors.TextEdit textEdit2;
     }
 }

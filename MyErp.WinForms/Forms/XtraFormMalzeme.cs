@@ -21,6 +21,7 @@ namespace MyErp.WinForms.Forms
 
     public partial class XtraFormMalzeme : DevExpress.XtraEditors.XtraForm
     {
+        private List<MalzemeGrup> malzemeGruplari;  // <- burada tanımla
         public ResultClass ResultClass { get; set; }
         private Malzeme Malzeme;
 
@@ -43,6 +44,25 @@ namespace MyErp.WinForms.Forms
 
         private void barButtonItemKaydet_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+
+            string secilenGrupAdi = comboBoxEdit1.SelectedItem?.ToString();
+
+            if (string.IsNullOrEmpty(secilenGrupAdi))
+            {
+                XtraMessageBox.Show("Lütfen bir malzeme grubu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Seçilen grup adından ID'yi bul
+            var secilenGrup = malzemeGruplari.FirstOrDefault(x => x.GrupAdi == secilenGrupAdi);
+
+            if (secilenGrup == null)
+            {
+                XtraMessageBox.Show("Seçilen malzeme grubu bulunamadı!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            Malzeme.MalzemeGrupId = secilenGrup.Id; // ID'yi ata
             Malzeme.Ad = textEdit1.Text.Trim();
             MalzemeManager malzemeManager = new MalzemeManager();
             ResultClass = Malzeme.Id > 0 ?
@@ -66,6 +86,22 @@ namespace MyErp.WinForms.Forms
         private void labelControl2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void comboBoxEdit1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void XtraFormMalzeme_Load(object sender, EventArgs e)
+        {
+            using (var context = new AppDbContext())
+            {
+                var malzemeGruplari = context.malzemeGrups.ToList();
+                comboBoxEdit1.Properties.Items.Clear();
+                comboBoxEdit1.Properties.Items.AddRange(malzemeGruplari.Select(x => x.GrupAdi).ToArray());
+            }
+            ResultClass = new ResultClass();
         }
     }
 }
