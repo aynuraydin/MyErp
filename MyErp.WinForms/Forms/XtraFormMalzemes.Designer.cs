@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraFormMalzemes));
             ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             barButtonItemEkle = new DevExpress.XtraBars.BarButtonItem();
@@ -37,9 +38,20 @@
             ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             gridControl1 = new DevExpress.XtraGrid.GridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
+            malzemeBindingSource = new System.Windows.Forms.BindingSource(components);
+            colId = new DevExpress.XtraGrid.Columns.GridColumn();
+            colAd = new DevExpress.XtraGrid.Columns.GridColumn();
+            colMalzemeGrupId = new DevExpress.XtraGrid.Columns.GridColumn();
+            colMalzemeGrup = new DevExpress.XtraGrid.Columns.GridColumn();
+            colOlcuBirimiId = new DevExpress.XtraGrid.Columns.GridColumn();
+            colOlcuBırımı = new DevExpress.XtraGrid.Columns.GridColumn();
+            colstokMiktari = new DevExpress.XtraGrid.Columns.GridColumn();
+            colReceteBasliklari = new DevExpress.XtraGrid.Columns.GridColumn();
+            colReceteDetaylari = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)malzemeBindingSource).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
@@ -90,6 +102,7 @@
             // 
             // gridControl1
             // 
+            gridControl1.DataSource = malzemeBindingSource;
             gridControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             gridControl1.Location = new System.Drawing.Point(0, 150);
             gridControl1.MainView = gridView1;
@@ -101,8 +114,74 @@
             // 
             // gridView1
             // 
+            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colId, colAd, colMalzemeGrupId, colMalzemeGrup, colOlcuBirimiId, colOlcuBırımı, colstokMiktari, colReceteBasliklari, colReceteDetaylari });
             gridView1.GridControl = gridControl1;
             gridView1.Name = "gridView1";
+            // 
+            // malzemeBindingSource
+            // 
+            malzemeBindingSource.DataSource = typeof(Entities.DbClass.Malzeme);
+            // 
+            // colId
+            // 
+            colId.FieldName = "Id";
+            colId.Name = "colId";
+            // 
+            // colAd
+            // 
+            colAd.FieldName = "Ad";
+            colAd.Name = "colAd";
+            colAd.Visible = true;
+            colAd.VisibleIndex = 1;
+            // 
+            // colMalzemeGrupId
+            // 
+            colMalzemeGrupId.FieldName = "MalzemeGrupId";
+            colMalzemeGrupId.Name = "colMalzemeGrupId";
+            colMalzemeGrupId.Visible = true;
+            colMalzemeGrupId.VisibleIndex = 2;
+            // 
+            // colMalzemeGrup
+            // 
+            colMalzemeGrup.FieldName = "MalzemeGrup";
+            colMalzemeGrup.Name = "colMalzemeGrup";
+            colMalzemeGrup.Visible = true;
+            colMalzemeGrup.VisibleIndex = 3;
+            // 
+            // colOlcuBirimiId
+            // 
+            colOlcuBirimiId.FieldName = "OlcuBirimiId";
+            colOlcuBirimiId.Name = "colOlcuBirimiId";
+            colOlcuBirimiId.Visible = true;
+            colOlcuBirimiId.VisibleIndex = 4;
+            // 
+            // colOlcuBırımı
+            // 
+            colOlcuBırımı.FieldName = "OlcuBırımı";
+            colOlcuBırımı.Name = "colOlcuBırımı";
+            colOlcuBırımı.Visible = true;
+            colOlcuBırımı.VisibleIndex = 5;
+            // 
+            // colstokMiktari
+            // 
+            colstokMiktari.FieldName = "stokMiktari";
+            colstokMiktari.Name = "colstokMiktari";
+            colstokMiktari.Visible = true;
+            colstokMiktari.VisibleIndex = 6;
+            // 
+            // colReceteBasliklari
+            // 
+            colReceteBasliklari.FieldName = "ReceteBasliklari";
+            colReceteBasliklari.Name = "colReceteBasliklari";
+            colReceteBasliklari.Visible = true;
+            colReceteBasliklari.VisibleIndex = 7;
+            // 
+            // colReceteDetaylari
+            // 
+            colReceteDetaylari.FieldName = "ReceteDetaylari";
+            colReceteDetaylari.Name = "colReceteDetaylari";
+            colReceteDetaylari.Visible = true;
+            colReceteDetaylari.VisibleIndex = 8;
             // 
             // XtraFormMalzemes
             // 
@@ -116,6 +195,7 @@
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)malzemeBindingSource).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -130,5 +210,15 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup2;
         private DevExpress.XtraGrid.GridControl gridControl1;
         private DevExpress.XtraGrid.Views.Grid.GridView gridView1;
+        private System.Windows.Forms.BindingSource malzemeBindingSource;
+        private DevExpress.XtraGrid.Columns.GridColumn colId;
+        private DevExpress.XtraGrid.Columns.GridColumn colAd;
+        private DevExpress.XtraGrid.Columns.GridColumn colMalzemeGrupId;
+        private DevExpress.XtraGrid.Columns.GridColumn colMalzemeGrup;
+        private DevExpress.XtraGrid.Columns.GridColumn colOlcuBirimiId;
+        private DevExpress.XtraGrid.Columns.GridColumn colOlcuBırımı;
+        private DevExpress.XtraGrid.Columns.GridColumn colstokMiktari;
+        private DevExpress.XtraGrid.Columns.GridColumn colReceteBasliklari;
+        private DevExpress.XtraGrid.Columns.GridColumn colReceteDetaylari;
     }
 }
