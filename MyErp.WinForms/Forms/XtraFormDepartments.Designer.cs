@@ -162,5 +162,6 @@
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup2;
         private DevExpress.XtraBars.BarButtonItem barButtonItemUpdate;
         public DevExpress.XtraGrid.Columns.GridColumn colName;
+      
     }
 }
