@@ -22,6 +22,8 @@ namespace MyErp.WinForms.Forms
     public partial class XtraFormMalzeme : DevExpress.XtraEditors.XtraForm
     {
         private List<MalzemeGrup> malzemeGruplari;  // <- burada tanımla
+        private List<OlcuBırımı> olcuBirimleri;
+
         public ResultClass ResultClass { get; set; }
         private Malzeme Malzeme;
 
@@ -44,7 +46,18 @@ namespace MyErp.WinForms.Forms
 
         private void barButtonItemKaydet_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
+            OlcuBırımı secilenOlcuBirimi = comboBoxEdit2.SelectedItem as OlcuBırımı;
 
+            if (secilenOlcuBirimi == null)
+            {
+                XtraMessageBox.Show("Lütfen bir ölçü birimi seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+
+            Malzeme.OlcuBirimiId = secilenOlcuBirimi.Id;
+            // Seçimi Malzeme nesnesine ata
+           
 
             string secilenGrupAdi = comboBoxEdit1.SelectedItem?.ToString();
 
@@ -101,7 +114,19 @@ namespace MyErp.WinForms.Forms
             {
                 var malzemeGruplari = context.malzemeGrups.ToList();
                 comboBoxEdit1.Properties.Items.Clear();
-                comboBoxEdit1.Properties.Items.AddRange(malzemeGruplari.Select(x => x.GrupAdi).ToArray());
+                comboBoxEdit1.Properties.Items.AddRange(malzemeGruplari);
+
+               
+
+            
+
+                OlcuBırımıManager olcuManager = new OlcuBırımıManager();
+                olcuBirimleri = olcuManager.GetAllOlcuBirimleri();
+
+                comboBoxEdit2.Properties.Items.AddRange(olcuBirimleri.ToArray()); // Nesneleri direkt ata
+
+
+
             }
             ResultClass = new ResultClass();
         }

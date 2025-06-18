@@ -11,6 +11,11 @@ namespace MyErp.Entities.DbClass
 {
     public class MalzemeGrup
     {
+        public override string ToString()
+        {
+            return GrupAdi; // ComboBox'ta görünsün diye
+        }
+
         public int Id { get; set; }
 
         [MaxLength(50, ErrorMessage = "Grup adı en fazla 50 karakter olabilir.")]

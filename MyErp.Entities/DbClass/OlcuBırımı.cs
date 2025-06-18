@@ -11,6 +11,11 @@ namespace MyErp.Entities.DbClass
     public class OlcuBırımı
     {
         public int Id { get; set; }//Benzersiz ıd değerini tutar.
+        public override string ToString()
+        {
+            return BirimAdi; // ComboBox'ta görünmesini istediğimiz alan
+        }
+
 
 
         [Required(ErrorMessage = "Kod adı adı boş geçilemez.")]

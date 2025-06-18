@@ -15,6 +15,7 @@ namespace MyErp.Entities.DbClass
         public DbSet<Malzeme>MaLzemes { get; set; }
         public DbSet<MalzemeGrup> malzemeGrups { get; set; }
         public DbSet<OlcuBırımı> OlcuBirimleri { get; set; }
+
         public DbSet<ReceteBaslik> ReceteBasliks { get; set; }
         public DbSet<ReceteDetay> ReceteDetays { get; set; }
         //user role eklenecek mi?
