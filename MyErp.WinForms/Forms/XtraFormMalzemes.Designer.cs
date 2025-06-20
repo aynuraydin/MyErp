@@ -46,8 +46,6 @@
             colOlcuBirimiId = new DevExpress.XtraGrid.Columns.GridColumn();
             colOlcuBırımı = new DevExpress.XtraGrid.Columns.GridColumn();
             colstokMiktari = new DevExpress.XtraGrid.Columns.GridColumn();
-            colReceteBasliklari = new DevExpress.XtraGrid.Columns.GridColumn();
-            colReceteDetaylari = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)malzemeBindingSource).BeginInit();
@@ -118,7 +116,7 @@
             // 
             // gridView1
             // 
-            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colId, colAd, colMalzemeGrupId, colMalzemeGrup, colOlcuBirimiId, colOlcuBırımı, colstokMiktari, colReceteBasliklari, colReceteDetaylari });
+            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colId, colAd, colMalzemeGrupId, colMalzemeGrup, colOlcuBirimiId, colOlcuBırımı, colstokMiktari });
             gridView1.GridControl = gridControl1;
             gridView1.Name = "gridView1";
             // 
@@ -169,20 +167,6 @@
             colstokMiktari.Visible = true;
             colstokMiktari.VisibleIndex = 5;
             // 
-            // colReceteBasliklari
-            // 
-            colReceteBasliklari.FieldName = "ReceteBasliklari";
-            colReceteBasliklari.Name = "colReceteBasliklari";
-            colReceteBasliklari.Visible = true;
-            colReceteBasliklari.VisibleIndex = 6;
-            // 
-            // colReceteDetaylari
-            // 
-            colReceteDetaylari.FieldName = "ReceteDetaylari";
-            colReceteDetaylari.Name = "colReceteDetaylari";
-            colReceteDetaylari.Visible = true;
-            colReceteDetaylari.VisibleIndex = 7;
-            // 
             // XtraFormMalzemes
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -192,7 +176,7 @@
             Controls.Add(ribbonControl1);
             Name = "XtraFormMalzemes";
             Text = "XtraFormMalzemes";
-            Load += XtraFormMalzemes_Load_1;
+            Load += XtraFormMalzemes_Load;
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)malzemeBindingSource).EndInit();
@@ -219,7 +203,5 @@
         private DevExpress.XtraGrid.Columns.GridColumn colOlcuBirimiId;
         private DevExpress.XtraGrid.Columns.GridColumn colOlcuBırımı;
         private DevExpress.XtraGrid.Columns.GridColumn colstokMiktari;
-        private DevExpress.XtraGrid.Columns.GridColumn colReceteBasliklari;
-        private DevExpress.XtraGrid.Columns.GridColumn colReceteDetaylari;
     }
 }

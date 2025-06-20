@@ -23,7 +23,7 @@ namespace MyErp.Entities.DbClass
         [Display(Name = "Malzeme Grup Adı")] // DevExpress form/grid üzerinde bu isimle gösterilecek
         public string GrupAdi { get; set; }
 
-        public ICollection<Malzeme> Malzemeler { get; set; }
+        public ICollection<Malzeme>? Malzemeler { get; set; }
 
         public MalzemeGrup()
         {

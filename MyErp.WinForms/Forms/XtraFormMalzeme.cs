@@ -39,10 +39,7 @@ namespace MyErp.WinForms.Forms
             Malzeme = malzemeManager.GetMalzemeById(malzemeId);
             textEdit1.Text = Malzeme.Ad; // Fixed the property name to 'Text'  
         }
-        private void barButtonItemKaydet_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
-        {
 
-        }
 
         private void barButtonItemKaydet_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
         {
@@ -57,40 +54,32 @@ namespace MyErp.WinForms.Forms
 
             Malzeme.OlcuBirimiId = secilenOlcuBirimi.Id;
             // Seçimi Malzeme nesnesine ata
-           
 
-            string secilenGrupAdi = comboBoxEdit1.SelectedItem?.ToString();
 
-            if (string.IsNullOrEmpty(secilenGrupAdi))
+            MalzemeGrup malzemeGrup = comboBoxEdit1.SelectedItem as MalzemeGrup;
+
+            if (malzemeGrup == null)
             {
                 XtraMessageBox.Show("Lütfen bir malzeme grubu seçin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Seçilen grup adından ID'yi bul
-            var secilenGrup = malzemeGruplari.FirstOrDefault(x => x.GrupAdi == secilenGrupAdi);
 
-            if (secilenGrup == null)
-            {
-                XtraMessageBox.Show("Seçilen malzeme grubu bulunamadı!", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            Malzeme.MalzemeGrupId = secilenGrup.Id; // ID'yi ata
+            Malzeme.MalzemeGrupId = malzemeGrup.Id; // ID'yi ata
             Malzeme.Ad = textEdit1.Text.Trim();
 
             MalzemeManager malzemeManager = new MalzemeManager();
             ResultClass = Malzeme.Id > 0 ?
                 malzemeManager.UpdateMalzeme(Malzeme) :
                 malzemeManager.AddMalzeme(Malzeme);
+
+            ResultClass.ShowDialog();
+
             if (ResultClass.Result)
             {
                 this.Close();
             }
-            else
-            {
-                ResultClass.ShowDialog();
-            }
+
         }
 
         private void XtraFormdDepartment_Load(object sender, EventArgs e)

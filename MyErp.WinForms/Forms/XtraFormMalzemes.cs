@@ -1,8 +1,7 @@
 ﻿using DevExpress.XtraEditors;
-using Microsoft.EntityFrameworkCore;
 using MyErp.Bll.Managers;
+using MyErp.Entities.AppClass;
 using MyErp.Entities.DbClass;
-using MyErp.WinForms.ExtensionsMethods;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +16,9 @@ namespace MyErp.WinForms.Forms
 {
     public partial class XtraFormMalzemes : DevExpress.XtraEditors.XtraForm
     {
+        public ResultClass ResultClass { get; set; } = new ResultClass();
+
+
         public XtraFormMalzemes()
         {
             InitializeComponent();
@@ -65,9 +67,5 @@ namespace MyErp.WinForms.Forms
             }
         }
 
-        private void XtraFormMalzemes_Load_1(object sender, EventArgs e)
-        {
-
-        }
     }
 }
