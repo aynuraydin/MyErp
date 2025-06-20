@@ -17,7 +17,7 @@ namespace MyErp.Bll.Managers
             using (var context = new AppDbContext())
             {
                 // Fix: Correct the property name to match the DbSet defined in AppDbContext  
-                return context.MaLzemes.AsNoTracking().ToList();
+                return context.MaLzemes.Include(m => m.MalzemeGrup).Include(m => m.OlcuBırımı).AsNoTracking().ToList();
             }
         }
 

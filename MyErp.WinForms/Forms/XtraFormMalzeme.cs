@@ -31,14 +31,20 @@ namespace MyErp.WinForms.Forms
         {
             InitializeComponent();
             Malzeme = new Malzeme();
+          
         }
         public XtraFormMalzeme(int malzemeId)
         {
             InitializeComponent();
+            
             MalzemeManager malzemeManager = new MalzemeManager();
             Malzeme = malzemeManager.GetMalzemeById(malzemeId);
-            textEdit1.Text = Malzeme.Ad; // Fixed the property name to 'Text'  
+
+          
         }
+        
+
+
 
 
         private void barButtonItemKaydet_ItemClick_1(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
@@ -67,6 +73,8 @@ namespace MyErp.WinForms.Forms
 
             Malzeme.MalzemeGrupId = malzemeGrup.Id; // ID'yi ata
             Malzeme.Ad = textEdit1.Text.Trim();
+
+            Malzeme.stokMiktari = Convert.ToDouble(textEdit2.Text);
 
             MalzemeManager malzemeManager = new MalzemeManager();
             ResultClass = Malzeme.Id > 0 ?
@@ -99,25 +107,27 @@ namespace MyErp.WinForms.Forms
 
         private void XtraFormMalzeme_Load(object sender, EventArgs e)
         {
+            ResultClass = new ResultClass();
             using (var context = new AppDbContext())
             {
-                var malzemeGruplari = context.malzemeGrups.ToList();
+                malzemeGruplari = context.malzemeGrups.ToList();
                 comboBoxEdit1.Properties.Items.Clear();
                 comboBoxEdit1.Properties.Items.AddRange(malzemeGruplari);
 
-               
-
-            
-
                 OlcuBırımıManager olcuManager = new OlcuBırımıManager();
                 olcuBirimleri = olcuManager.GetAllOlcuBirimleri();
-
-                comboBoxEdit2.Properties.Items.AddRange(olcuBirimleri.ToArray()); // Nesneleri direkt ata
-
-
+                comboBoxEdit2.Properties.Items.Clear();
+                comboBoxEdit2.Properties.Items.AddRange(olcuBirimleri.ToArray());
 
             }
-            ResultClass = new ResultClass();
+            if (Malzeme != null && Malzeme.Id > 0)
+            {
+                textEdit1.Text = Malzeme.Ad;
+                textEdit2.Text = Malzeme.stokMiktari.ToString();
+
+                comboBoxEdit1.SelectedItem = malzemeGruplari.FirstOrDefault(mg => mg.Id == Malzeme.MalzemeGrupId);
+                comboBoxEdit2.SelectedItem = olcuBirimleri.FirstOrDefault(ob => ob.Id == Malzeme.OlcuBirimiId);
+            }
         }
     }
 }

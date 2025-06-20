@@ -25,8 +25,10 @@ public class Malzeme
         public MalzemeGrup MalzemeGrup { get; set; } // ulaşmak istediğimiz malzeme grubuna götürür.
         public int OlcuBirimiId { get; set; } // ✔️ FK
         public OlcuBırımı OlcuBırımı { get; set; } // ✔️ Navigation
-                                                 
-        public double stokMiktari { get; set; } // Malzemenin stok miktarını tutar
+
+        public double stokMiktari { get; set; }
+
+        
         public ICollection<ReceteBaslik> ReceteBasliklari { get; set; }
         public ICollection<ReceteDetay> ReceteDetaylari { get; set; }
        
