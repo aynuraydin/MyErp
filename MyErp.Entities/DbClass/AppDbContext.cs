@@ -28,7 +28,7 @@ namespace MyErp.Entities.DbClass
         // Veritabanına nasıl bağlanacağımızı söylüyoruz
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Data Source=.\\SQLEXPRESS;Initial Catalog=MyErp;Integrated Security=True;Encrypt=False");
+            optionsBuilder.UseSqlServer("Data Source=.;Initial Catalog=MyErp;Integrated Security=True;Encrypt=False");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
